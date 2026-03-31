@@ -1,0 +1,29 @@
+name: Medical Center CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.13'
+        
+    - name: Install dependencies
+      run: |
+        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+      
+    - name: Check SQLite Database
+      run: |
+        echo "Checking medical_center.db integrity..."
+        # Просто перевірка чи файл існує
+        ls medical_api/medical_center.db

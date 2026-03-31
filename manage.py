@@ -20,3 +20,5 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+# Невелика зміна файлу для pull request, щоб перевірити роботу CI/CD.
